@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  color-scheme: light;
+  --foreground: #0a1d3d;
+  --primary: #0a1d3d;
+  --brand: #0a1d3d;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --muted: #f4f1f7;
+  --muted-foreground: #776d81;
+  --border: #e9e5ec;
+  --accent: #edf2fa;
+  --accent-foreground: #0a1d3d;
+  --accent-muted: #526580;
+  --accent-border: #d5dfec;
+  --success: #eaf4e9;
+  --success-foreground: #3f6d3c;
+  --warning: #faf7ed;
+  --warning-foreground: #74633a;
+  --warning-border: #e9e5db;
+  --danger: #fff1f2;
+  --danger-foreground: #b4233b;
+}
+
+/* Neutral dark surfaces keep the navy accent legible in both themes. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #151a23;
+  --foreground: #edf2fb;
+  --primary: #abc5e9;
+  --brand: #0a1d3d;
+  --surface: #1e2530;
+  --surface-subtle: #1a202a;
+  --muted: #293342;
+  --muted-foreground: #b5c4d8;
+  --border: #3b4758;
+  --accent: #222f44;
+  --accent-foreground: #dce9fc;
+  --accent-muted: #b3c5de;
+  --accent-border: #405678;
+  --success: #163c37;
+  --success-foreground: #a8d9bc;
+  --warning: #353322;
+  --warning-foreground: #ead89e;
+  --warning-border: #605c3c;
+  --danger: #412638;
+  --danger-foreground: #ffb5bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-border: var(--accent-border);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --animate-fade-in: fade-in 180ms ease-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+input::placeholder {
+  color: var(--muted-foreground);
+}
+input[type="checkbox"] {
+  min-width: 16px;
+}
+::selection {
+  background: #cfdef2;
+}
+
+@layer components {
+  .field-label {
+    @apply mb-2 block text-xs font-semibold text-muted-foreground;
+  }
+  .input-shell {
+    @apply flex min-h-[50px] items-center gap-2 rounded-[10px] border border-border bg-surface px-3.5 py-2 transition-shadow focus-within:border-primary focus-within:outline-none focus-within:ring-3 focus-within:ring-primary/15;
+  }
+  .product-card {
+    @apply flex min-w-0 flex-col rounded-[20px] border border-border bg-surface shadow-[0_2px_4px_#0a1d3d03];
+    scroll-margin-top: 88px;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .product-card-winner {
+    @apply border-primary/65 shadow-[0_0_0_1px_#0a1d3d15,0_3px_10px_#0a1d3d07];
+  }
+  .modal-icon {
+    @apply mb-5 flex size-12 items-center justify-center rounded-2xl bg-primary/8 text-primary;
+  }
+  .modal-title {
+    @apply pr-5 text-xl font-extrabold tracking-tight;
+  }
+  .modal-description {
+    @apply mt-3 text-xs leading-relaxed text-muted-foreground;
+  }
+  .skip-link {
+    @apply absolute left-4 top-3 z-[70] -translate-y-20 rounded-lg bg-brand px-4 py-3 text-sm text-white focus:translate-y-0;
+  }
+}
+
+@layer base {
+  :where(a, button, input, select):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  input {
+    scroll-margin-block: 100px;
+  }
+  button:not(:disabled):active,
+  a[data-slot="button"]:active {
+    transform: translateY(1px);
+  }
+}
+
+.theme-ready body,
+.theme-ready [data-slot="button"],
+.theme-ready .input-shell,
+.theme-ready .product-card,
+.theme-ready [role="dialog"] {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.safe-inline {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.input-clear {
+  visibility: hidden;
+}
+.input-shell:focus-within .input-clear {
+  visibility: visible;
+}
+.accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 180ms ease,
+    opacity 180ms ease;
+}
+.accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion > div {
+  overflow: hidden;
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .safe-inline {
+    padding-inline: max(32px, env(safe-area-inset-left));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override all utility animations. */
+    scroll-behavior: auto !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override all utility animations. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override all utility animations. */
+    transition-duration: 0.01ms !important;
+  }
+}

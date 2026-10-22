@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Bandingin — Kalkulator Harga Satuan",
+  "short_name": "Bandingin",
+  "description": "Beda kemasan, mana lebih hemat? Bandingkan harga dengan cepat, bahkan saat offline.",
+  "lang": "id-ID",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf9f6",
+  "theme_color": "#0a1d3d",
+  "categories": ["shopping", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-navy-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-navy-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-navy-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
